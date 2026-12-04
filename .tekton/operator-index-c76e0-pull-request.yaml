@@ -33,6 +33,12 @@ spec:
     value: catalog.Containerfile
   - name: path-context
     value: .
+  - name: base-image
+    value: registry.redhat.io/openshift5/ose-operator-registry-rhel9:v5.0
+  - name: output-image-tag
+    value: ocp-v5-0-{{revision}}-fast
+  - name: catalog-dir
+    value: catalog-csv-metadata
   pipelineSpec:
     description: |
       This pipeline is ideal for building and verifying [file-based catalogs](https://konflux-ci.dev/docs/end-to-end/building-olm/#building-the-file-based-catalog).
@@ -430,13 +436,13 @@ spec:
       - build-image-index
       taskRef:
         params:
-        - name: name
-          value: fbc-fips-check-oci-ta
-        - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-fbc-fips-check-oci-ta:0.1@sha256:935adb61a5c9be0f619edc8838771ad3fe08cf17689094aeaaeac493af2a2115
-        - name: kind
-          value: task
-        resolver: bundles
+        - name: url
+          value: https://github.com/asergienk/konflux-operator-tasks.git
+        - name: revision
+          value: feat/CLOUDDST-33284-fips-report
+        - name: pathInRepo
+          value: task/fbc-fips-check-oci-ta/0.1/fbc-fips-check-oci-ta.yaml
+        resolver: git
       when:
       - input: $(params.skip-checks)
         operator: in
