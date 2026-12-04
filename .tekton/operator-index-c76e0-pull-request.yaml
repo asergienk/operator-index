@@ -33,12 +33,12 @@ spec:
     value: catalog.Containerfile
   - name: path-context
     value: .
-  - name: base-image
-    value: registry.redhat.io/openshift5/ose-operator-registry-rhel9:v5.0
   - name: output-image-tag
     value: ocp-v5-0-{{revision}}-fast
-  - name: catalog-dir
-    value: catalog-csv-metadata
+  - name: build-args
+    value:
+    - catalog_dir=catalog-csv-metadata
+    - base_image=registry.redhat.io/openshift5/ose-operator-registry-rhel9:v5.0
   pipelineSpec:
     description: |
       This pipeline is ideal for building and verifying [file-based catalogs](https://konflux-ci.dev/docs/end-to-end/building-olm/#building-the-file-based-catalog).
